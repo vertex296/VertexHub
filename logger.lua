@@ -35,9 +35,19 @@ do
       local k, idx = part:match("^(%a):(.+)$")
       local list = k == "b" and BRAIN or k == "s" and SKINS or k == "g" and GEARS
       if list then
-        for i in idx:gmatch("%d+") do
-          local nm = list[tonumber(i)]
-          if nm then table.insert(CFG.PICK, nm:lower()) end
+        if idx == "all" then
+          for _, v in ipairs(list) do table.insert(CFG.PICK, v:lower()) end
+        else
+          for a, b in idx:gmatch("(%d+)%-(%d+)") do
+            for i = tonumber(a), tonumber(b) do
+              local v = list[i]
+              if v then table.insert(CFG.PICK, v:lower()) end
+            end
+          end
+          for i in idx:gsub("%d+%-%d+", ""):gmatch("%d+") do
+            local v = list[tonumber(i)]
+            if v then table.insert(CFG.PICK, v:lower()) end
+          end
         end
       end
     end
