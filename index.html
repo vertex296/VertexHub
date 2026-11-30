@@ -390,7 +390,6 @@ function payload(){
   while(p.length && p[p.length-1] === "-") p.pop();
   return p.join(".");
 }
-
 function generate(){
   const url = $("fCustom").checked && $("customUrl").value.trim() ? $("customUrl").value.trim() : SCRIPT_URL;
   const w = [];
